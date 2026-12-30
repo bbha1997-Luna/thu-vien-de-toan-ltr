@@ -72,7 +72,7 @@ body.trinh-chieu{--co:1.5;display:flex;flex-direction:column;height:100dvh;overf
 .trinh-chieu .p>b{width:1.7em;height:1.7em}
 #ve{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}#ve.bat{pointer-events:auto;cursor:crosshair}
 @media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
-@media print{body.trinh-chieu{display:block;height:auto;overflow:visible}.dau,.cc,footer,.bangso,.dieu,#ve,.banner-loi,.tl-anh,.tl-loi,.tl-xoa,.hop-anh{display:none!important}.cau,.trinh-chieu .cau{display:block!important;break-inside:avoid;border:0;font-size:14px;padding:6px 0}.tl-the-anh{width:auto;max-width:100%;border:1px solid #cbd5e1}.tl-the-anh img{width:auto;height:auto;max-width:100%;max-height:340px;object-fit:contain}}
+@media print{body.trinh-chieu{display:block;height:auto;overflow:visible}.dau,.cc,footer,.bangso,.dieu,#ve,.banner-loi,.tl-anh,.tl-loi,.tl-xoa,.hop-anh,.lg-goi-y{display:none!important}.cau,.trinh-chieu .cau{display:block!important;break-inside:avoid;border:0;font-size:14px;padding:6px 0}.tl-the-anh{width:auto;max-width:100%;border:1px solid #cbd5e1}.tl-the-anh img{width:auto;height:auto;max-width:100%;max-height:340px;object-fit:contain}}
 
 /* tự luận: gõ chữ hoặc tải ảnh bài làm */
 .tl-khung{margin-top:10px}
@@ -98,6 +98,12 @@ body.trinh-chieu{--co:1.5;display:flex;flex-direction:column;height:100dvh;overf
 .hop-anh-dau{display:flex;align-items:center;gap:12px;max-width:94vw;color:#fff;font-size:.95rem}
 .hop-anh-dau span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hop-anh-dong{border:1.5px solid #fff;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:5px 14px;font-weight:600;min-height:38px}
+
+/* khóa nút xem lời giải ở chế độ luyện tập khi chưa chọn đáp án */
+.cc button:disabled,.cc button.lgb-khoa{cursor:not-allowed;opacity:.68;background:#f1f5f9;color:#475569;border-color:#94a3b8;border-style:dashed}
+.cc button:disabled:hover{background:#f1f5f9}
+.lg-goi-y{align-self:center;font-size:.86rem;font-weight:500;color:#64748b;font-style:italic}
+.lg-goi-y[hidden]{display:none!important}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
@@ -764,6 +770,54 @@ function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);if(k===undefined)
   if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
 function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
 function dungHet(c){var l=c.dataset.loai;if(c.dataset.da===undefined)return false;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
+function duTraLoi(c){
+  var l=c.dataset.loai,v=lay(c);
+  if(l==='tf')return v!==''&&!/-/.test(v);
+  if(l==='tl')return v!==''||layAnh(c).length>0;
+  return v!=='';
+}
+function duocXemLG(c){
+  if(D.ban!=='luyen-tap')return true;
+  if(c.dataset.loai==='tl')return duTraLoi(c);
+  if(c.dataset.xong)return true;
+  return !c.querySelector('.kt')&&duTraLoi(c);
+}
+function goiYMoLG(c){
+  var l=c.dataset.loai;
+  if(l==='mc')return 'Chọn đáp án để mở lời giải.';
+  if(l==='tf')return 'Chọn đủ 4 ý a, b, c, d rồi bấm Kiểm tra để mở lời giải.';
+  if(l==='sa')return 'Nhập đáp số rồi bấm Kiểm tra để mở lời giải.';
+  if(l==='tl')return 'Gõ bài làm hoặc đính kèm ảnh để mở lời giải tham khảo.';
+  return 'Hoàn thành câu trả lời để mở lời giải.';
+}
+function capNutLG(c){
+  if(D.ban!=='luyen-tap')return;
+  var g=c.querySelector('.lg'),b=c.querySelector('.lgb');
+  if(!g||!b)return;
+  var moDuoc=duocXemLG(c);
+  var ghiChu=c.querySelector('.lg-goi-y');
+  if(!ghiChu){
+    var ccEl=c.querySelector('.cc');
+    ghiChu=tao('span','lg-goi-y',goiYMoLG(c));
+    if(ccEl)ccEl.append(ghiChu);
+    else b.insertAdjacentElement('afterend',ghiChu);
+  }
+  b.disabled=!moDuoc;
+  b.classList.toggle('lgb-khoa',!moDuoc);
+  if(!moDuoc){
+    g.hidden=true;
+    b.textContent='\uD83D\uDD12 Xem lời giải';
+    b.setAttribute('aria-expanded','false');
+    b.title=goiYMoLG(c);
+    ghiChu.textContent=goiYMoLG(c);
+    ghiChu.hidden=false;
+  }else{
+    b.removeAttribute('title');
+    b.textContent=g.hidden?'Xem lời giải':'Ẩn lời giải';
+    b.setAttribute('aria-expanded',String(!g.hidden));
+    ghiChu.hidden=true;
+  }
+}
 var khoa=false,saiKhiDoi=function(){};
 than.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;var c=b.closest('.cau');if(!c)return;
@@ -775,8 +829,10 @@ than.addEventListener('click',function(ev){
     if(khoa||c.dataset.xong)return;
     boTo(c);b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('chon',x===b)});saiKhiDoi(c);
   }else if(b.classList.contains('kt'))kiem(c);
-  else if(b.classList.contains('hd')){to(c,true);c.querySelector('.bao').textContent='Đáp án: '+chuDA(c.dataset.loai,c.dataset.da)}
-  else if(b.classList.contains('lgb'))moLG(c,c.querySelector('.lg').hidden);
+  else if(b.classList.contains('hd')){
+    if(D.ban==='luyen-tap'&&!duocXemLG(c)){var bhd=c.querySelector('.bao');if(bhd)bhd.textContent=goiYMoLG(c);return}
+    to(c,true);var bd=c.querySelector('.bao');if(bd)bd.textContent='Đáp án: '+chuDA(c.dataset.loai,c.dataset.da);
+  }else if(b.classList.contains('lgb')){var gEl=c.querySelector('.lg');if(gEl)moLG(c,gEl.hidden)}
   else if(b.classList.contains('tex')){var t='\\begin{ex}\n'+b.dataset.tex+'\n\\end{ex}';
     var ok=function(){b.textContent='Đã chép ✓';setTimeout(function(){b.textContent='Chép mã LaTeX'},1500)};
     var tay=function(){var a=tao('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};
@@ -805,11 +861,26 @@ than.addEventListener('input',function(ev){
   var c=ev.target.closest('.cau');if(c){boTo(c);saiKhiDoi(c)}
 });
 than.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='file'){var c=ev.target.closest('.cau');if(c&&c.dataset.da!==undefined&&D.ban!=='lam-bai')kiem(c)}});
-function moLG(c,mo){var g=c.querySelector('.lg'),b=c.querySelector('.lgb');if(!g)return;g.hidden=!mo;b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',mo)}
-function kiem(c){var bao=c.querySelector('.bao');
-  if(!daLam(c)||(c.dataset.loai==='tf'&&/-/.test(lay(c)))){bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+function moLG(c,mo){
+  var g=c.querySelector('.lg'),b=c.querySelector('.lgb');
+  if(!g)return;
+  if(D.ban==='luyen-tap'&&mo&&!duocXemLG(c)){capNutLG(c);return}
+  g.hidden=!mo;
+  if(b){b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',String(Boolean(mo)))}
+  if(D.ban==='luyen-tap')capNutLG(c);
+}
+function kiem(c){var bao=c.querySelector('.bao'),l=c.dataset.loai;
+  if(!daLam(c)||(l==='tf'&&/-/.test(lay(c)))){if(bao)bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+  if(l==='tl'){
+    if(D.ban==='luyen-tap'){
+      moLG(c,true);
+      if(bao)bao.textContent='✓ Đã ghi nhận bài làm. Em đối chiếu với lời giải tham khảo bên dưới nhé.';
+      saiKhiDoi(c);
+    }
+    return;
+  }
   var ok=dungHet(c);to(c,D.ban==='luyen-tap');
-  bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da):'✗ Chưa đúng, em thử lại.';
+  if(bao)bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(l,c.dataset.da):'✗ Chưa đúng, em thử lại.';
   if(D.ban==='luyen-tap'){c.dataset.xong=ok?'dung':'sai';moLG(c,true)}
   saiKhiDoi(c)}
 /* ===== Bài giảng ===== */
@@ -830,7 +901,7 @@ function luyenTap(){
   nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
   document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
   var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
-  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(c.dataset.loai==='tl')veAnhCau(c);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input:not([type=file])');if(n)n.readOnly=true}});
+  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(c.dataset.loai==='tl')veAnhCau(c);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input:not([type=file])');if(n)n.readOnly=true}else{capNutLG(c)}});
   var i=Math.min(Math.max(0,st.i||0),CAU.length-1);
   function cap(){var x=0,y=0;CAU.forEach(function(c){var b=nutSo(c),k=c.dataset.xong;b.classList.toggle('dung',k==='dung');b.classList.toggle('sai',k==='sai');b.classList.toggle('nay',CAU[i]===c);if(k){y++;x+=k==='dung'}});dem.textContent='Đúng '+x+'/'+y+' · đã làm '+y+'/'+CAU.length}
   function luu(cBao){
@@ -840,7 +911,7 @@ function luyenTap(){
     if(kq==='khong-anh'&&cBao&&cBao.dataset.loai==='tl')baoAnh(cBao,'Bộ nhớ trình duyệt không đủ lưu tạm ảnh khi tải lại trang; bài chữ vẫn được giữ.');
   }
   function den(k){if(k<0||k>=CAU.length)return;i=k;CAU.forEach(function(c,j){c.hidden=j!==i});d.children[0].disabled=i===0;d.children[1].disabled=i===CAU.length-1;cap();luu()}
-  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input:not([type=file])');if(n)n.readOnly=true}cap();luu(c)};
+  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input:not([type=file])');if(n)n.readOnly=true}capNutLG(c);cap();luu(c)};
   den(i)}
 /* ===== Làm bài ===== */
 function lamBai(){
