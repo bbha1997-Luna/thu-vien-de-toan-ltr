@@ -104,6 +104,18 @@ body.trinh-chieu{--co:1.5;display:flex;flex-direction:column;height:100dvh;overf
 .cc button:disabled:hover{background:#f1f5f9}
 .lg-goi-y{align-self:center;font-size:.86rem;font-weight:500;color:#64748b;font-style:italic}
 .lg-goi-y[hidden]{display:none!important}
+
+/* khung mã tra cứu điểm sau khi nộp bài */
+.hop-tra-cuu{margin:14px 0;padding:12px 14px;border:1.5px dashed #1C7378;border-radius:12px;background:#F1F8F8}
+.hop-tra-cuu-td{margin:0 0 8px;font-weight:600;color:#124a4d;font-size:.95rem}
+.hop-tra-cuu-dong{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ma-tc{font-family:Consolas,"Courier New",monospace;font-size:1.05rem;font-weight:700;letter-spacing:.04em;background:#fff;border:1.5px solid #9ab8ba;border-radius:8px;padding:6px 12px;color:#0f172a;user-select:all}
+.nut-sao-chep{border:1.5px solid #1C7378;background:#fff;color:#1C7378;border-radius:8px;padding:6px 12px;font-size:.9rem;font-weight:600;min-height:38px}
+.nut-sao-chep:hover{background:#e1f1f1}
+.link-tra-cuu{display:inline-flex;align-items:center;border:1.5px solid #2C5D96;background:#2C5D96;color:#fff;text-decoration:none;border-radius:8px;padding:6px 13px;font-size:.9rem;font-weight:600;min-height:38px}
+.link-tra-cuu:hover{filter:brightness(1.08)}
+.hop-tra-cuu-nhac{margin:8px 0 0;font-size:.84rem;color:#475569}
+@media print{.nut-sao-chep,.link-tra-cuu{display:none!important}}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
@@ -722,6 +734,24 @@ function lamBai(){
       kq.append(tao('p','',D.gas
         ?'Đã gửi kèm '+soAnhKq+' ảnh bài làm tự luận cho thầy cô.'
         :'Đã đính kèm '+soAnhKq+' ảnh bài làm tự luận trên máy này (chưa gắn Google Sheets để gửi về cho thầy cô).'));
+    }
+    if(D.gas&&st.luot){
+      var hopTC=tao('div','hop-tra-cuu');
+      hopTC.append(tao('p','hop-tra-cuu-td','Mã tra cứu điểm cá nhân (dùng xem điểm tự luận và nhận xét sau khi thầy cô chấm xong):'));
+      var dongMa=tao('div','hop-tra-cuu-dong');
+      dongMa.append(tao('code','ma-tc',st.luot));
+      var btnCopy=nut('Sao chép mã',function(){
+        var txt=st.luot;
+        var okCopy=function(){btnCopy.textContent='Đã chép ✓';setTimeout(function(){btnCopy.textContent='Sao chép mã'},1800)};
+        var tayCopy=function(){var a=tao('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();okCopy()};
+        if(navigator.clipboard)navigator.clipboard.writeText(txt).then(okCopy,tayCopy);else tayCopy();
+      },dongMa,'nut-sao-chep');
+      var aTC=tao('a','link-tra-cuu','Tra cứu điểm →');
+      aTC.href='../tra-cuu.html?luot='+encodeURIComponent(st.luot)+'&lop='+encodeURIComponent(st.lop||'')+'&ma='+encodeURIComponent(D.ma||'');
+      dongMa.append(aTC);
+      hopTC.append(dongMa);
+      hopTC.append(tao('p','hop-tra-cuu-nhac','Em chụp màn hình hoặc lưu mã này lại. Không gửi mã cho bạn khác.'));
+      kq.append(hopTC);
     }
     var hangNut=tao('div','cc');
     themNutLamLai(hangNut);
