@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra cứu điểm cá nhân — Trường THPT Lê Thị Riêng</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e9f2f2;color:#1E1A1B;font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+.dau{background:#1C7378;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.dau .khung{display:flex;align-items:center;gap:12px;min-height:56px;padding-top:8px;padding-bottom:8px}
+.dau h1{margin:0;font-size:1.08rem;line-height:1.3}
+.ve{color:#fff;text-decoration:none;font-size:1.4rem;padding:2px 8px;border-radius:8px}
+.ve:hover{background:rgba(255,255,255,.15)}
+.khung{max-width:680px;width:100%;margin:0 auto;padding:0 14px}
+main{flex:1;padding:18px 0 32px}
+.the{background:#fff;border:1px solid #c7d9da;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.the h2{margin:0 0 6px;color:#1C7378;font-size:1.2rem}
+.mo-ta{margin:0 0 14px;color:#475569;font-size:.94rem}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.95rem}
+input{width:100%;padding:10px 12px;border:1.5px solid #9ab0b4;border-radius:9px;font:inherit;background:#fff}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #E0A100;outline-offset:1px}
+.nut-chinh{margin-top:14px;width:100%;background:#1C7378;color:#fff;border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.nut-chinh:hover{filter:brightness(1.06)}
+.nut-chinh:disabled{opacity:.65;cursor:wait}
+.nut-phu{background:#fff;color:#1C7378;border:1.5px solid #1C7378;border-radius:8px;padding:6px 12px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;min-height:38px}
+.thong-bao{margin-top:12px;padding:10px 13px;border-radius:10px;font-weight:600;font-size:.95rem}
+.tb-loi{background:#FBE5E3;color:#7c1711;border:1px solid #e0a5a0}
+.tb-cho{background:#FDF3DC;color:#7A4B00;border:1px solid #e5c678}
+.tb-dang{background:#eef5fb;color:#1E4B7E;border:1px solid #bdd4eb}
+.tieu-kq{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
+.tieu-kq h2{margin:0;color:#0f172a;font-size:1.18rem}
+.phu-kq{margin:2px 0 0;font-size:.88rem;color:#475569}
+.huy-hieu{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.hh-du{background:#E3F4E6;color:#1D5A2A;border:1px solid #9bd1a6}
+.hh-td{background:#E3EEFB;color:#1E4B7E;border:1px solid #a8c7ea}
+.hh-cho{background:#FDF0D8;color:#7A4B00;border:1px solid #e8c780}
+.luoi-diem{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 14px}
+.o-diem{background:#f8fafb;border:1.5px solid #d5e1e3;border-radius:11px;padding:10px 12px;text-align:center}
+.o-diem.noi-bat{background:#EBF5F5;border-color:#1C7378}
+.o-diem .nhan{font-size:.8rem;font-weight:600;color:#475569}
+.o-diem .so{font-size:1.65rem;font-weight:800;color:#1C7378;line-height:1.25;margin-top:2px}
+.o-diem.noi-bat .so{font-size:1.95rem}
+.nhan-xet{background:#F6F8F2;border:1px solid #d4dec4;border-radius:10px;padding:12px 14px;margin-top:10px}
+.nhan-xet strong{display:block;color:#2c4a1d;margin-bottom:4px;font-size:.94rem}
+.nhan-xet p{margin:0;white-space:pre-wrap;word-break:break-word}
+.hang-cuoi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.luu-y{font-size:.84rem;color:#52616b;margin:10px 0 0}
+footer{text-align:center;font-size:.88rem;color:#52616b;padding:16px 14px 26px}
+</style>
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <a class="ve" href="./index.html" aria-label="Về trang chủ">←</a>
+    <h1>Tra cứu điểm cá nhân — Trường THPT Lê Thị Riêng</h1>
+  </div>
+</header>
+
+<main class="khung">
+  <section class="the">
+    <h2>Nhập thông tin tra cứu</h2>
+    <p class="mo-ta">Mỗi bài nộp có một mã tra cứu riêng hiện ngay sau khi em bấm Nộp bài. Hệ thống chỉ hiển thị đúng bài của em.</p>
+    <form id="form-tc" novalidate>
+      <label for="o-lop">Lớp</label>
+      <input id="o-lop" name="lop" placeholder="Ví dụ: 11A1" maxlength="30" autocomplete="off" required>
+
+      <label for="o-luot">Mã tra cứu</label>
+      <input id="o-luot" name="luot" placeholder="Dán mã nhận được sau khi nộp bài" maxlength="64" autocomplete="off" spellcheck="false" required>
+
+      <button id="nut-xem" class="nut-chinh" type="submit">Xem điểm của em</button>
+    </form>
+    <div id="bao" class="thong-bao" role="status" aria-live="polite" hidden></div>
+    <p class="luu-y">Quên mã tra cứu? Em nhắn riêng cho cô Hà để nhận lại mã của mình.</p>
+  </section>
+
+  <section id="khung-kq" class="the" hidden></section>
+</main>
+
+<footer>Thư viện đề Toán THPT - Trường THPT Lê Thị Riêng · Biên soạn: Cô Hà</footer>
+
+<script>
+(function(){
+  'use strict';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyb-me2ZKif93DjvjUx2zqbsOJrfdFDp7sVInpcKGM1kP82L3UPHBqZDJRaRRuxy4oCVg/exec';
+  var form = document.getElementById('form-tc');
+  var oLop = document.getElementById('o-lop');
+  var oLuot = document.getElementById('o-luot');
+  var nutXem = document.getElementById('nut-xem');
+  var bao = document.getElementById('bao');
+  var khungKq = document.getElementById('khung-kq');
+  var qs = new URLSearchParams(location.search);
+  var maDe = (qs.get('ma') || '').trim();
+
+  function tao(tag, cls, txt){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  function hienBao(msg, kieu){
+    bao.hidden = !msg;
+    bao.className = 'thong-bao ' + (kieu || 'tb-dang');
+    bao.textContent = msg || '';
+  }
+
+  function themODiem(cha, nhan, giaTri, noiBat){
+    if (!giaTri) return;
+    var o = tao('div', 'o-diem' + (noiBat ? ' noi-bat' : ''));
+    o.append(tao('div', 'nhan', nhan), tao('div', 'so', giaTri));
+    cha.append(o);
+  }
+
+  function veKetQua(d){
+    khungKq.textContent = '';
+    khungKq.hidden = false;
+
+    var tieu = tao('div', 'tieu-kq');
+    var trai = tao('div');
+    trai.append(tao('h2', '', (d.hoTen || 'Học sinh') + (d.lop ? ' (' + d.lop + ')' : '')));
+    var chiTiet = [];
+    if (d.maDe) chiTiet.push('Mã đề: ' + d.maDe);
+    if (d.thoiGian) chiTiet.push('Nộp lúc: ' + d.thoiGian);
+    if (chiTiet.length) trai.append(tao('p', 'phu-kq', chiTiet.join(' · ')));
+
+    var hhCls = d.loaiCham === 'du' ? 'hh-du' : (d.loaiCham === 'tu-dong' ? 'hh-td' : 'hh-cho');
+    var hh = tao('span', 'huy-hieu ' + hhCls, d.trangThai || (d.daCham ? 'Đã chấm' : 'Chờ chấm'));
+    tieu.append(trai, hh);
+    khungKq.append(tieu);
+
+    var luoi = tao('div', 'luoi-diem');
+    if (d.daCham && d.tong10) {
+      themODiem(luoi, 'Tổng điểm (thang 10)', d.tong10, true);
+    }
+    if (d.diemTN) {
+      themODiem(luoi, d.tongTN ? ('Trắc nghiệm / ' + d.tongTN) : 'Điểm trắc nghiệm', d.diemTN, false);
+    }
+    if (d.daCham && d.diemTL !== '') {
+      themODiem(luoi, d.tongTL ? ('Tự luận / ' + d.tongTL) : 'Điểm tự luận', d.diemTL, false);
+    }
+    if (luoi.children.length) khungKq.append(luoi);
+
+    if (!d.daCham) {
+      khungKq.append(tao('div', 'thong-bao tb-cho', 'Bài tự luận của em đang chờ thầy cô chấm. Khi có điểm chính thức, em quay lại tra cứu bằng chính mã này nhé.'));
+    } else if (d.nhanXet) {
+      var nx = tao('div', 'nhan-xet');
+      nx.append(tao('strong', '', 'Nhận xét của giáo viên'));
+      nx.append(tao('p', '', d.nhanXet));
+      khungKq.append(nx);
+    } else if (d.loaiCham === 'du') {
+      khungKq.append(tao('p', 'luu-y', 'Bài đã chấm xong (không có nhận xét thêm).'));
+    }
+
+    var hang = tao('div', 'hang-cuoi');
+    var linkLuu = tao('button', 'nut-phu', 'Chép link tra cứu này');
+    linkLuu.type = 'button';
+    linkLuu.addEventListener('click', function(){
+      var u = location.origin + location.pathname + '?luot=' + encodeURIComponent(oLuot.value.trim()) + '&lop=' + encodeURIComponent(oLop.value.trim()) + (maDe ? '&ma=' + encodeURIComponent(maDe) : '');
+      var ok = function(){ linkLuu.textContent = 'Đã chép link ✓'; setTimeout(function(){ linkLuu.textContent = 'Chép link tra cứu này'; }, 1800); };
+      var tay = function(){ var a = tao('textarea'); a.value = u; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); ok(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, tay); else tay();
+    });
+    hang.append(linkLuu);
+    khungKq.append(hang);
+    khungKq.append(tao('p', 'luu-y', 'Không chia sẻ mã tra cứu hoặc đường link này cho bạn khác.'));
+    khungKq.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function traCuu(){
+    var lop = oLop.value.trim();
+    var luot = oLuot.value.trim();
+    if (!lop || !luot) {
+      khungKq.hidden = true;
+      hienBao('Em điền đủ cả Lớp và Mã tra cứu nhé.', 'tb-loi');
+      return;
+    }
+    nutXem.disabled = true;
+    nutXem.textContent = 'Đang tra cứu…';
+    khungKq.hidden = true;
+    hienBao('Đang kiểm tra dữ liệu trên máy chủ…', 'tb-dang');
+
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'tra_cuu', lop: lop, luot: luot, ma: maDe })
+    })
+    .then(function(r){
+      if (!r.ok) throw { kieu: 'http', status: r.status };
+      return r.text().then(function(t){
+        try { return JSON.parse(t); } catch (e) { throw { kieu: 'json' }; }
+      });
+    })
+    .then(function(res){
+      nutXem.disabled = false;
+      nutXem.textContent = 'Xem điểm của em';
+      if (!res || !res.ok) {
+        hienBao((res && res.loi) || 'Không tìm thấy bài làm phù hợp.', 'tb-loi');
+        return;
+      }
+      hienBao('', '');
+      veKetQua(res);
+    })
+    .catch(function(err){
+      nutXem.disabled = false;
+      nutXem.textContent = 'Xem điểm của em';
+      if (err && err.kieu === 'http') {
+        hienBao('Máy chủ trả lỗi HTTP ' + err.status + '. Em báo cô Hà kiểm tra lại triển khai Apps Script nhé.', 'tb-loi');
+      } else if (err && err.kieu === 'json') {
+        hienBao('Máy chủ chưa cập nhật phiên bản cổng tra cứu mới. Em báo cô Hà nhé.', 'tb-loi');
+      } else {
+        hienBao('Chưa kết nối được máy chủ (có thể do mất mạng). Em thử lại nhé.', 'tb-loi');
+      }
+    });
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    traCuu();
+  });
+
+  if (qs.get('lop')) oLop.value = qs.get('lop').trim();
+  if (qs.get('luot')) oLuot.value = qs.get('luot').trim();
+  if (oLop.value.trim() && oLuot.value.trim()) traCuu();
+})();
+</script>
+</body>
+</html>
