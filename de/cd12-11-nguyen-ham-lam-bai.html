@@ -483,7 +483,7 @@ function baoLoiMathJax(){
 <section class="cau" id="c22" data-n="22" data-loai="sa" data-diem="0.5"><header><span class="so">Câu 6</span><span class="diem-cau">0,5 đ</span></header><div class="de">Một ấm nước vừa đun sôi ở nhiệt độ $100^\circ\text{C}$ được đặt trong phòng điều hòa có nhiệt độ ổn định $25^\circ\text{C}$. Theo mô hình làm nguội, tốc độ giảm nhiệt độ của ấm nước tại thời điểm $t$ phút kể từ lúc tắt bếp ($t\ge 0$) là $T'(t)=-6\mathrm{e}^{-0{,}08t}$ ($^\circ\text{C}/\text{phút}$). Hỏi sau $15$ phút kể từ lúc tắt bếp, nhiệt độ của ấm nước là bao nhiêu $^\circ\text{C}$? (kết quả làm tròn đến hàng phần mười).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="16" aria-label="Đáp số câu 6"></label></div></section>
 </main>
 <footer>Biên soạn: Cô Hà</footer>
-<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "cd12-11-nguyen-ham", "ten": "CHUYÊN ĐỀ BÀI 11: NGUYÊN HÀM (TOÁN 12)", "phut": 90, "gas": "https://script.google.com/macros/s/AKfycbyb-me2ZKif93DjvjUx2zqbsOJrfdFDp7sVInpcKGM1kP82L3UPHBqZDJRaRRuxy4oCVg/exec", "diem": {"mc": 0.25, "tf": 1.0, "sa": 0.5, "tl": 0.0, "tf_luy_tien": [0.0, 0.1, 0.25, 0.5, 1.0], "theo_cau": {}}, "tron_de": false, "tron_phuong_an": false, "chong_gian_lan": false, "gioi_han_vi_pham": 2, "tong": 10.0, "tongTuLuan": 0, "tongDe": 10.0, "coTuLuan": false, "maxAnhTl": 3}</script>
+<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "cd12-11-nguyen-ham", "ten": "CHUYÊN ĐỀ BÀI 11: NGUYÊN HÀM (TOÁN 12)", "phut": 90, "gas": "https://script.google.com/macros/s/AKfycbyb-me2ZKif93DjvjUx2zqbsOJrfdFDp7sVInpcKGM1kP82L3UPHBqZDJRaRRuxy4oCVg/exec", "gas_tc": "https://script.google.com/macros/s/AKfycbyb-me2ZKif93DjvjUx2zqbsOJrfdFDp7sVInpcKGM1kP82L3UPHBqZDJRaRRuxy4oCVg/exec", "diem": {"mc": 0.25, "tf": 1.0, "sa": 0.5, "tl": 0.0, "tf_luy_tien": [0.0, 0.1, 0.25, 0.5, 1.0], "theo_cau": {}}, "tron_de": false, "tron_phuong_an": false, "chong_gian_lan": false, "gioi_han_vi_pham": 2, "tong": 10.0, "tongTuLuan": 0, "tongDe": 10.0, "coTuLuan": false, "maxAnhTl": 3}</script>
 <script>
 (function(){
 'use strict';
@@ -1342,6 +1342,34 @@ function cglHienKetQua(khung,st){
   khung.append(tao('p','cgl-kq'+(vp>0||st.lyDoNop==='gian-lan'?' co-vp':''),msg));
 }
 /* ===== [/LUNAPATCH v1] ===== */
+/* [LUNAPATCH-TC-DE v1] Dem luot mo de theo che do (chay ngam) */
+(function(){
+  var gas=String((D&&(D.gas_tc||D.gas))||'').trim();
+  if(!gas||gas.indexOf('http')!==0||!D.ma||!D.ban)return;
+  var now=Date.now(),ttl=1800000,kSS='ltr_tc_ss_v1',kTS='ltr_tc_ts_v1',kDe='ltr_tc_de_'+D.ma+'_'+D.ban;
+  var daDemPhien=false,daDemDe=false;
+  try{
+    var tsP=Number(localStorage.getItem(kTS)||0);
+    if(sessionStorage.getItem(kSS)==='1'||(tsP&&now-tsP<ttl))daDemPhien=true;
+    var tsD=Number(localStorage.getItem(kDe+'_ts')||0);
+    if(sessionStorage.getItem(kDe)==='1'||(tsD&&now-tsD<ttl))daDemDe=true;
+  }catch(e){}
+  if(daDemPhien&&daDemDe)return;
+  var h1=document.querySelector('h1');
+  var ten=String(D.ten||(h1?h1.textContent:'')||'').trim().slice(0,200);
+  fetch(gas,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({hanhDong:'truy-cap',trang:'de',ma:D.ma,ten:ten,ban:D.ban,ghi:!daDemPhien,ghiDe:!daDemDe})
+  }).then(function(r){return r.json();}).then(function(o){
+    if(!o||o.loi)return;
+    try{
+      if(!daDemPhien){sessionStorage.setItem(kSS,'1');localStorage.setItem(kTS,String(now));}
+      if(!daDemDe){sessionStorage.setItem(kDe,'1');localStorage.setItem(kDe+'_ts',String(now));}
+      if(o.tong!==undefined)sessionStorage.setItem('ltr_tc_data_v1',JSON.stringify({tong:o.tong,homNay:o.homNay}));
+    }catch(e){}
+  }).catch(function(){});
+})();
 ({'bai-giang':baiGiang,'luyen-tap':luyenTap,'lam-bai':lamBai,'trinh-chieu':trinhChieu})[D.ban]();
 })();
 
